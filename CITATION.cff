@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: software
+message: "If you use PsychAI RA in your research, software, or publications, please cite it using the metadata from this file."
+title: "PsychAI RA: Modular Experiment Design & Data Collection Workbench"
+abstract: >-
+  PsychAI RA is a focused two-step workbench for behavioral science experiment
+  design (Step 1) and multimodal data collection (Step 2), built by composing
+  the reusable stage modules of PsychAI Scientist with zero code duplication.
+authors:
+  - family-names: "Liu"
+    given-names: "Ivan"
+    orcid: "https://orcid.org/0000-0001-8171-9356"
+version: "0.2.0"
+date-released: "2026-12-26"
+license: "AGPL-3.0"
+repository-code: "https://github.com/8n98324n/PsychAI_RA"
+url: "https://github.com/8n98324n/PsychAI_RA"
+keywords:
+  - psychology
+  - experiment-design
+  - data-collection
+  - multimodal-behavioral-science
+  - modular-workbench
