@@ -13,7 +13,6 @@ namespace PsychAIRA
         private const string AppTitle = "PsychAI RA";
         private const string Host = "127.0.0.1";
         private const string Port = "8769";
-        private const string ProfileName = "psychai_ra";
         private const string ServerUrl = "http://127.0.0.1:8769/?profile=psychai_ra";
         private const string HealthUrl = "http://127.0.0.1:8769/api/health";
 
@@ -23,12 +22,12 @@ namespace PsychAIRA
             try
             {
                 string appDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-                string profilePath = Path.Combine(appDir, "profile.json");
+                string entryPy = Path.Combine(appDir, "run_psychai_ra.py");
 
-                if (!File.Exists(profilePath))
+                if (!File.Exists(entryPy))
                 {
                     MessageBox.Show(
-                        "Profile configuration not found:\n" + profilePath + "\n\nPlease place PsychAI_RA.exe in the PsychAI RA root directory.",
+                        "Entry script not found:\n" + entryPy + "\n\nPlease place PsychAI_RA.exe in the PsychAI RA root directory.",
                         AppTitle,
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error
@@ -37,39 +36,14 @@ namespace PsychAIRA
                 }
 
                 Dictionary<string, string> localCfg = LoadLocalIni(Path.Combine(appDir, "launcher.local.ini"));
-                string scientistDir = LocateScientistDir(appDir, localCfg);
-                if (string.IsNullOrEmpty(scientistDir))
-                {
-                    MessageBox.Show(
-                        "Cannot locate sibling `psychai_scientist\\backend\\server.py`.\n\n" +
-                        "Please clone https://github.com/8n98324n/psychai_scientist alongside `psychai_ra`, " +
-                        "or set PSYCHAI_SCIENTIST_DIR in launcher.local.ini / environment variables.",
-                        AppTitle,
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error
-                    );
-                    return;
-                }
-
-                // Inherit optional settings (e.g. WSL_PYTHON, PSYCHAI_DATA_DIR) from psychai_scientist\launcher.local.ini
-                Dictionary<string, string> scientistCfg = LoadLocalIni(Path.Combine(scientistDir, "launcher.local.ini"));
-                foreach (var kv in scientistCfg)
-                {
-                    if (!localCfg.ContainsKey(kv.Key) || string.IsNullOrEmpty(localCfg[kv.Key]))
-                    {
-                        localCfg[kv.Key] = kv.Value;
-                    }
-                }
-
-                string serverPy = Path.Combine(scientistDir, "backend", "server.py");
 
                 if (!IsServerAlive())
                 {
                     EnsureOllamaRunning();
-                    if (!StartBackend(appDir, scientistDir, serverPy, profilePath, localCfg))
+                    if (!StartBackend(appDir, entryPy, localCfg))
                     {
                         MessageBox.Show(
-                            "Failed to start local Python backend.\n\nPlease ensure Python, Anaconda/Miniconda, or WSL Python is installed.",
+                            "Failed to start local Python backend.\n\nPlease ensure Python, Anaconda/Miniconda, or WSL Python with `psychai` is installed.",
                             AppTitle,
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error
@@ -91,7 +65,7 @@ namespace PsychAIRA
                     if (!ready)
                     {
                         MessageBox.Show(
-                            "Backend server startup timed out. Please check log: " + Path.Combine(Path.GetTempPath(), "psychai_studio_boot.log"),
+                            "Backend server startup timed out. Please verify `psychai` is installed (`pip install -e ../psychai`).",
                             AppTitle,
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Warning
@@ -105,36 +79,6 @@ namespace PsychAIRA
             {
                 MessageBox.Show("Error launching PsychAI RA:\n" + ex.Message, AppTitle, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        static string LocateScientistDir(string appDir, Dictionary<string, string> localCfg)
-        {
-            var candidates = new List<string>();
-            if (localCfg.ContainsKey("PSYCHAI_SCIENTIST_DIR") && !string.IsNullOrEmpty(localCfg["PSYCHAI_SCIENTIST_DIR"]))
-            {
-                candidates.Add(localCfg["PSYCHAI_SCIENTIST_DIR"]);
-            }
-            string envDir = Environment.GetEnvironmentVariable("PSYCHAI_SCIENTIST_DIR");
-            if (!string.IsNullOrEmpty(envDir))
-            {
-                candidates.Add(envDir.Trim().Trim('"'));
-            }
-            DirectoryInfo parent = Directory.GetParent(appDir);
-            if (parent != null)
-            {
-                candidates.Add(Path.Combine(parent.FullName, "psychai_scientist"));
-            }
-
-            foreach (string cand in candidates)
-            {
-                try
-                {
-                    string serverPy = Path.Combine(cand, "backend", "server.py");
-                    if (File.Exists(serverPy)) return Path.GetFullPath(cand);
-                }
-                catch { }
-            }
-            return "";
         }
 
         static Dictionary<string, string> LoadLocalIni(string iniPath)
@@ -210,13 +154,7 @@ namespace PsychAIRA
             }
         }
 
-        static bool StartBackend(
-            string appDir,
-            string scientistDir,
-            string serverPy,
-            string profilePath,
-            Dictionary<string, string> localCfg
-        )
+        static bool StartBackend(string appDir, string entryPy, Dictionary<string, string> localCfg)
         {
             string dataDir = "";
             if (localCfg.ContainsKey("PSYCHAI_DATA_DIR") && !string.IsNullOrEmpty(localCfg["PSYCHAI_DATA_DIR"]))
@@ -224,53 +162,48 @@ namespace PsychAIRA
             else
                 dataDir = Environment.GetEnvironmentVariable("PSYCHAI_DATA_DIR") ?? "";
 
-            if (string.IsNullOrEmpty(dataDir))
-                dataDir = scientistDir;
-
             string customWslPy = localCfg.ContainsKey("WSL_PYTHON") ? localCfg["WSL_PYTHON"] : "";
 
             var extraEnv = new Dictionary<string, string>
             {
                 { "PSYCHAI_HOST", Host },
-                { "PSYCHAI_PORT", Port },
-                { "PSYCHAI_APP_PROFILE", ProfileName },
-                { "PSYCHAI_PROFILE_FILE", profilePath },
-                { "PSYCHAI_DATA_DIR", dataDir }
+                { "PSYCHAI_PORT", Port }
             };
+            if (!string.IsNullOrEmpty(dataDir))
+            {
+                extraEnv["PSYCHAI_DATA_DIR"] = dataDir;
+            }
 
-            // Prefer WSL Python when available (supports full scientific stack)
-            string wslServerPy = ToWslPath(serverPy);
-            string wslProfilePath = ToWslPath(profilePath);
-            if (!string.IsNullOrEmpty(wslServerPy) && !string.IsNullOrEmpty(wslProfilePath))
+            // Prefer WSL Python when available
+            string wslEntryPy = ToWslPath(entryPy);
+            if (!string.IsNullOrEmpty(wslEntryPy))
             {
                 string wslExe = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "wsl.exe");
                 if (File.Exists(wslExe))
                 {
-                    string wslDataDir = ToWslPath(dataDir);
-                    if (string.IsNullOrEmpty(wslDataDir)) wslDataDir = dataDir;
-
                     string envPrefix =
                         "export PSYCHAI_HOST=\"" + Host + "\"; " +
-                        "export PSYCHAI_PORT=\"" + Port + "\"; " +
-                        "export PSYCHAI_APP_PROFILE=\"" + ProfileName + "\"; " +
-                        "export PSYCHAI_PROFILE_FILE=\"" + wslProfilePath + "\"; " +
-                        "export PSYCHAI_DATA_DIR=\"" + wslDataDir + "\"; ";
-
+                        "export PSYCHAI_PORT=\"" + Port + "\"; ";
+                    if (!string.IsNullOrEmpty(dataDir))
+                    {
+                        string wslDataDir = ToWslPath(dataDir);
+                        if (string.IsNullOrEmpty(wslDataDir)) wslDataDir = dataDir;
+                        envPrefix += "export PSYCHAI_DATA_DIR=\"" + wslDataDir + "\"; ";
+                    }
                     string cmd = string.IsNullOrEmpty(customWslPy)
-                        ? "bash -lc '" + envPrefix + "python3 \"" + wslServerPy + "\"'"
-                        : "bash -lc '" + envPrefix + "if [ -x \"" + customWslPy + "\" ]; then \"" + customWslPy + "\" \"" + wslServerPy + "\"; else python3 \"" + wslServerPy + "\"; fi'";
+                        ? "bash -lc '" + envPrefix + "python3 \"" + wslEntryPy + "\" --no-browser'"
+                        : "bash -lc '" + envPrefix + "if [ -x \"" + customWslPy + "\" ]; then \"" + customWslPy + "\" \"" + wslEntryPy + "\" --no-browser; else python3 \"" + wslEntryPy + "\" --no-browser; fi'";
 
-                    if (TrySpawn(wslExe, cmd, scientistDir, extraEnv)) return true;
+                    if (TrySpawn(wslExe, cmd, appDir, extraEnv)) return true;
                 }
             }
 
             string userHome = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             string[] winPyCandidates = new string[]
             {
+                Path.Combine(appDir, ".runtime", "venv", "Scripts", "python.exe"),
                 Path.Combine(appDir, "runtime", "python.exe"),
                 Path.Combine(appDir, "python", "python.exe"),
-                Path.Combine(scientistDir, "runtime", "python.exe"),
-                Path.Combine(scientistDir, "python", "python.exe"),
                 Path.Combine(userHome, "anaconda3", "python.exe"),
                 Path.Combine(userHome, "miniconda3", "python.exe")
             };
@@ -279,14 +212,14 @@ namespace PsychAIRA
             {
                 if (File.Exists(py))
                 {
-                    if (TrySpawn(py, "\"" + serverPy + "\"", scientistDir, extraEnv)) return true;
+                    if (TrySpawn(py, "\"" + entryPy + "\" --no-browser", appDir, extraEnv)) return true;
                 }
             }
 
             string pyLauncher = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "py.exe");
             if (File.Exists(pyLauncher))
             {
-                if (TrySpawn(pyLauncher, "-3 \"" + serverPy + "\"", scientistDir, extraEnv)) return true;
+                if (TrySpawn(pyLauncher, "-3 \"" + entryPy + "\" --no-browser", appDir, extraEnv)) return true;
             }
 
             return false;
