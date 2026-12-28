@@ -1,4 +1,4 @@
-<div align="right"><sub>版本：<b>v0.2.0</b> · 最後更新：<b>2026-12-27</b></sub></div>
+<div align="right"><sub>版本：v0.2.0 · 最後更新：2026-12-27</sub></div>
 
 <div align="center">
 
@@ -55,6 +55,14 @@ python run_psychai_ra.py
 
 只需修改 [`profile.json`](./profile.json)，即可任意挑選並重新編號 `PsychAI Scientist` 的五大獨立階段模組（`literature_hypotheses`、`experiment_design`、`data_collection`、`data_analysis`、`manuscript_writing`），快速組裝成其他專屬工具。
 
+## 第三方開源授權與版權宣告
+
+本專案整合、封裝或改寫參考了多項開源科研專案與工具函式庫，包含 **ASReview**（Apache-2.0）、**OpenScientist**（Apache-2.0）、**BabelDOC**（AGPL-3.0）、**PaperPush**（GPL-3.0）、**IS2AI 紅外熱成像地標**（MIT）、**MediaPipe**（Apache-2.0）、**PyMuPDF**（AGPL-3.0）、**openSMILE**（Python 封裝為 MIT，惟底層引擎限**非商業學術研究免費使用**，商業用途需另向 audEERING GmbH 取得授權），以及公開教學資料集（**CREMA-D** ODbL v1.0、**BIDMC** ODC-By v1.0、**NeuroKit2** MIT、**GoEmotions** Apache-2.0、**KTH／UCI EEG** 學術研究授權）。
+
+- 所有改寫或整合自 Apache-2.0、MIT、BSD、GPL-3.0 與 AGPL-3.0 專案之模組均與本倉庫授權條款完全相容，並依法保留原作者版權聲明與修改說明（不代表原作者或機構之背書）。
+- 公開資料集一律保留其原始授權條款，**不適用**本倉庫的程式碼開源協議，僅供學術研究與教學示範。
+- 完整第三方開源軟體、預訓練模型與資料集授權清冊請見 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。
+
 ## 授權條款與引用方式
 
 本專案採用 GNU Affero General Public License v3.0（AGPL-3.0） 開源授權，完整條款請參閱 [`LICENSE`](./LICENSE)。
@@ -83,3 +91,11 @@ python run_psychai_ra.py
   url     = {https://doi.org/10.31234/wzffu_v1}
 }
 ```
+
+## AI 輔助開發與作者貢獻說明
+
+本專案秉持開放科學與學術透明原則，明確揭露人類作者與人工智慧（AI）在研發與運行中的分工：
+
+- 人類作者核心主導（劉世群 / Ivan Liu）：提出全部研究構想、心理學與心理測量方法學規範、函式庫優先（Library-First） 解耦架構、五階段實證與 PRISMA 系統性綜述流程設計、防資料洩漏與隱私氣隙治理機制、全部互動需求與功能驗收，並對所有運算結果、統計報表與學術表述承擔最終責任。
+- AI 程式助手的角色（開發期）：在人類作者的架構指令與逐項審查下，AI 程式代理（如 Antigravity/Gemini、Claude Code、Codex 等）參與了程式碼骨架實作、前端介面元件編寫、三語（英／繁／簡）在地化翻譯、自動化驗證腳本與文件草擬；所有由 AI 生成的程式碼皆經人工審閱、本機確定性腳本驗證與反覆實測除錯後方才合入倉庫。
+- AI 在系統運行期的嚴格邊界：所有統計檢定、心理測量、多模態特徵萃取、機器學習與圖表面板皆由底層確定性 Python 函式庫（`psychai`）實算產出，嚴禁大語言模型編造任何數據或統計量；大語言模型僅在使用者明確授權的步驟中擔任受控的文獻輔助、工具箱白名單調度、文本潤飾或可選獨立對照評委角色（人機協同，Human-in-the-Loop）。

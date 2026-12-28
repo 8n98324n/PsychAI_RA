@@ -1,4 +1,4 @@
-<div align="right"><sub>Version: <b>v0.2.0</b> · Last Updated: <b>2026-12-27</b></sub></div>
+<div align="right"><sub>Version: v0.2.0 · Last Updated: 2026-12-27</sub></div>
 
 <div align="center">
 
@@ -12,7 +12,7 @@ English | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md)
 
 ---
 
-PsychAI RA is a standalone, focused two-step research assistant workbench powered by the shared [`psychai.workbench`](https://github.com/8n98324n/psychai) core & UI component library with zero code duplication and no dependency on `PsychAI Scientist`. This project is developed by **Prof. Shiqun Liu (Ivan Liu)**, Artificial Intelligence and Positive Psychology Research Group, Bay Area School of Applied Psychology, Beijing Normal University ([Personal Webpage](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)).
+PsychAI RA is a standalone, focused two-step research assistant workbench powered by the shared [`psychai.workbench`](https://github.com/8n98324n/psychai) core & UI component library with zero code duplication and no dependency on `PsychAI Scientist`. This project is developed by Prof. Shiqun Liu (Ivan Liu), Artificial Intelligence and Positive Psychology Research Group, Bay Area School of Applied Psychology, Beijing Normal University ([Personal Webpage](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)).
 
 | PsychAI RA Step | Shared Module Key | Underlying Shared Component (`psychai.workbench`) |
 | :--- | :--- | :--- |
@@ -55,6 +55,14 @@ Open `⚙ Settings` → `1. Model Connection Pool` to configure one or more LLM 
 
 Edit [`profile.json`](./profile.json) to compose any subset of `PsychAI Scientist`'s registered stage modules (`literature_hypotheses`, `experiment_design`, `data_collection`, `data_analysis`, `manuscript_writing`) in any order with custom step numbers and labels.
 
+## Third-Party Licenses & Compliance Notice
+
+This project integrates, wraps, or adapts workflows and libraries from the open-source research community—including **ASReview** (Apache-2.0), **OpenScientist** (Apache-2.0), **BabelDOC** (AGPL-3.0), **PaperPush** (GPL-3.0), **IS2AI Thermal Landmarks** (MIT), **MediaPipe** (Apache-2.0), **PyMuPDF** (AGPL-3.0), **openSMILE** (MIT wrapper; underlying binary is **non-commercial academic research only** unless separately licensed from audEERING GmbH), and public benchmark datasets (**CREMA-D** ODbL v1.0, **BIDMC** ODC-By v1.0, **NeuroKit2** MIT, **GoEmotions** Apache-2.0, **KTH / UCI EEG** Open Research).
+
+- All adapted/modified Apache-2.0, MIT, BSD, GPL-3.0, and AGPL-3.0 components are FSF-compatible with this repository's license, retain their original upstream copyright notices, and clearly document our modifications.
+- Public datasets retain their own original licenses and are **not** covered by this repository's software license.
+- See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for the complete license matrix, modification disclosures, and non-endorsement notice.
+
 ## License & Citation
 
 This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0) — see [`LICENSE`](./LICENSE) for full terms.
@@ -83,3 +91,11 @@ If you use PsychAI RA in your research, software, or publications, please cite t
   url     = {https://doi.org/10.31234/wzffu_v1}
 }
 ```
+
+## AI Assistance & Authorship Disclosure
+
+In accordance with open-science transparency standards, we clearly disclose the respective roles of the human author and AI tools in developing and operating this repository:
+
+- Human Author Leadership (Prof. Shiqun Liu / Ivan Liu): Conceived the research vision, psychological and psychometric methodology, Library-First decoupled architecture, 5-stage empirical and PRISMA systematic review workflows, methodological guardrails, and privacy governance design; directed all feature iterations, conducted domain-level scientific auditing, and assumes full responsibility for the software and all scientific claims.
+- Role of AI Coding Assistants (Development Time): Under continuous human architectural direction and review, AI coding agents (e.g., Antigravity/Gemini, Claude Code, Codex) assisted with implementation scaffolding, frontend UI components, trilingual (EN / zh-TW / zh-CN) localization, automated verification scripts, and documentation drafting. Every AI-assisted contribution was audited, executed against deterministic tests, and iteratively corrected by the human author prior to inclusion.
+- Strict Runtime Boundaries of AI: All statistical tests, psychometrics, multimodal feature extraction, machine learning models, and figures are computed deterministically by the underlying Python library (`psychai`); LLMs never fabricate empirical numbers or statistical outputs. At runtime, LLMs operate strictly under human-in-the-loop checkpoints for literature assistance, whitelisted toolbox orchestration, manuscript drafting support, or optional blinded comparison.

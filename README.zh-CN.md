@@ -1,4 +1,4 @@
-<div align="right"><sub>版本：<b>v0.2.0</b> · 最后更新：<b>2026-12-27</b></sub></div>
+<div align="right"><sub>版本：v0.2.0 · 最后更新：2026-12-27</sub></div>
 
 <div align="center">
 
@@ -83,3 +83,21 @@ python run_psychai_ra.py
   url     = {https://doi.org/10.31234/wzffu_v1}
 }
 ```
+
+## AI 辅助开发与作者贡献说明
+
+本项目秉持开放科学与学术透明原则，明确披露人类作者与人工智能（AI）在研发与运行中的分工：
+
+- 人类作者核心主导（刘世群 / Ivan Liu）：提出全部研究构想、心理学与心理测量方法学规范、函数库优先（Library-First） 解耦架构、五阶段实证与 PRISMA 系统综述流程设计、防数据泄漏与隐私气隙治理机制、全部交互需求与功能验收，并对所有计算结果、统计报表与学术表述承担最终责任。
+- AI 编程助手的角色（开发期）：在人类作者的架构指令与逐项审查下，AI 编程代理（如 Antigravity/Gemini、Claude Code、Codex 等）参与了代码骨架实现、前端界面组件编写、三语（英／繁／简）本地化翻译、自动化验证脚本与文档草拟；所有由 AI 生成的代码均经人工审阅、本地确定性脚本验证与反复实测纠错后方才合入仓库。
+- AI 在系统运行期的严格边界：所有统计检验、心理测量、多模态特征提取、机器学习与图表面板均由底层确定性 Python 库（`psychai`）实算产生，严禁大语言模型编造任何数据或统计量；大语言模型仅在用户明确授权的步骤中担任受控的文献辅助、工具箱白名单调度、文本润色或可选独立对照评委角色（人机协同，Human-in-the-Loop）。
+
+---
+
+## 第三方开源授权与版权宣告
+
+本项目整合、封装或改写参考了多项开源科研项目与工具函数库，包括 **ASReview**（Apache-2.0）、**OpenScientist**（Apache-2.0）、**BabelDOC**（AGPL-3.0）、**PaperPush**（GPL-3.0）、**IS2AI 红外热成像地标**（MIT）、**MediaPipe**（Apache-2.0）、**PyMuPDF**（AGPL-3.0）、**openSMILE**（Python 封装为 MIT，但底层引擎仅限**非商业学术研究免费使用**，商业用途需另向 audEERING GmbH 获取授权），以及公开教学数据集（**CREMA-D** ODbL v1.0、**BIDMC** ODC-By v1.0、**NeuroKit2** MIT、**GoEmotions** Apache-2.0、**KTH / UCI EEG** 学术研究授权）。
+
+- 所有改写或整合自 Apache-2.0、MIT、BSD、GPL-3.0 与 AGPL-3.0 项目的模块均与本仓库授权条款完全兼容，并依法保留原作者版权声明与修改说明（不代表原作者或机构的背书）。
+- 公开数据集一律保留其原始授权条款，**不适用**本仓库的代码开源协议，仅供学术研究与教学示范。
+- 完整第三方开源软件、预训练模型与数据集授权清册请见 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。
