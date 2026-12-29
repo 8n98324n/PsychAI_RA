@@ -5,8 +5,8 @@
 Zero code duplication and zero dependency on `PsychAI Scientist`:
   - Imports `PsychAIWorkbenchApp` & `WorkbenchConfig` directly from `psychai.workbench`
   - Serves its own tailored UI shell (`ui/index.html` + `ui/psychai_ra.css`)
-  - Mounts shared modular stage components (`experiment_design` as Step 1,
-    `data_collection` as Step 2) via `profile.json`.
+  - Mounts shared modular stage components (`data_collection` as Step 1,
+    `data_analysis` as Step 2) via `profile.json`.
 """
 
 from __future__ import annotations

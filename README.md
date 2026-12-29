@@ -1,10 +1,10 @@
-<div align="right"><sub>Version: v0.2.0 · Last Updated: 2026-12-27</sub></div>
+<div align="right"><sub>Version: v0.2.1 · Last Updated: 2026-12-29</sub></div>
 
 <div align="center">
 
-# PsychAI RA
+# PsychAI Research Assistant (PsychAI RA)
 
-Modular Experiment Design & Data Collection Workbench (Composed from PsychAI Scientist)
+Modular Data Collection & Data Analysis Workbench (Composed from `psychai.workbench`)
 
 English | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md)
 
@@ -12,12 +12,12 @@ English | [繁體中文](./README.zh-TW.md) | [简体中文](./README.zh-CN.md)
 
 ---
 
-PsychAI RA is a standalone, focused two-step research assistant workbench powered by the shared [`psychai.workbench`](https://github.com/8n98324n/psychai) core & UI component library with zero code duplication and no dependency on `PsychAI Scientist`. This project is developed by Prof. Shiqun Liu (Ivan Liu), Artificial Intelligence and Positive Psychology Research Group, Bay Area School of Applied Psychology, Beijing Normal University ([Personal Webpage](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)).
+PsychAI RA is a standalone, focused two-step research assistant workbench for **Data Collection** and **Data Analysis**, powered by the shared [`psychai.workbench`](https://github.com/8n98324n/psychai) core & UI component library with zero code duplication and no dependency on `PsychAI Scientist`. This project is developed by Prof. Shiqun Liu (Ivan Liu), Artificial Intelligence and Positive Psychology Research Group, Bay Area School of Applied Psychology, Beijing Normal University ([Personal Webpage](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)).
 
 | PsychAI RA Step | Shared Module Key | Underlying Shared Component (`psychai.workbench`) |
 | :--- | :--- | :--- |
-| Step 1 — Experiment Design | `experiment_design` | `ExperimentDesign` (`renderStage2` + `/api/stage2/*`) |
-| Step 2 — Data Collection | `data_collection` | `DataCollection` (`renderStage3` + `/api/stage3/*`) |
+| Step 1 — Data Collection | `data_collection` | `DataCollection` (`renderStage3` + `/api/stage3/*`) |
+| Step 2 — Data Analysis & Visualization | `data_analysis` | `DataAnalysis` (`renderStage4` + `/api/stage4/*`) |
 
 Both `PsychAI RA` and `PsychAI Scientist` are peer applications that `import PsychAIWorkbenchApp` from `psychai.workbench`, while each maintains its own tailored UI shell (`ui/index.html`, `ui/psychai_ra.css`) and modular `profile.json`.
 
@@ -31,6 +31,17 @@ python run_psychai_ra.py
 ```
 
 On Windows, simply double-click `PsychAI_RA.exe` (native desktop launcher, opens in app-window mode) or `Start_PsychAI_RA.bat`.
+
+## Hands-On Tutorial & Trilingual Online Book
+
+Want a complete end-to-end walkthrough of using **PsychAI Research Assistant** to reproduce a full empirical paper (18 data analyses across Psychometrics, Statistics, Machine Learning, and MLLMs + 6 Multi-CSV 300-DPI publication figures)?
+
+- **Online Trilingual Book (GitHub Pages)**:
+  - **English**: [Part IV · Tutorial 2 Overview & 18 Analyses](https://8n98324n.github.io/tutorials/t2_overview/) · [Paper Figures 6–9 & Supp S1/S3](https://8n98324n.github.io/tutorials/t2_figures/)
+  - **繁體中文**：[第四篇 · 教學範例 2（安裝匯入與 18 項分析）](https://8n98324n.github.io/tutorials/zh-TW/t2_overview/) · [論文實證圖表復現](https://8n98324n.github.io/tutorials/zh-TW/t2_figures/)
+  - **简体中文**：[第四篇 · 教学范例 2（安装导入与 18 项分析）](https://8n98324n.github.io/tutorials/zh/t2_overview/) · [论文实证图表复现](https://8n98324n.github.io/tutorials/zh/t2_figures/)
+- **Tutorial Data & 1-Click Import Package**: [8n98324n/tutorials · `tutorial_2/`](https://github.com/8n98324n/tutorials/tree/main/tutorial_2)
+  - Clone or download `tutorial_2/`, then run `import_into_psychai.bat` (Windows) or `python import_into_psychai.py` (macOS / Linux / WSL) to import the complete project (`tutorial_2_psych_ssl`, 32 CSVs, 18 analysis cards, 6 composite figures) directly into your local PsychAI Research Assistant.
 
 ## Large Language Model (LLM / MLLM) Installation & Setup
 

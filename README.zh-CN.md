@@ -1,10 +1,10 @@
-<div align="right"><sub>版本：v0.2.0 · 最后更新：2026-12-27</sub></div>
+<div align="right"><sub>版本：v0.2.1 · 最后更新：2026-12-29</sub></div>
 
 <div align="center">
 
-# PsychAI RA
+# PsychAI Research Assistant（PsychAI RA）
 
-模块化实验设计与数据收集工作台（直接组合自 PsychAI Scientist）
+模块化数据收集与数据分析工作台（直接组合自 `psychai.workbench`）
 
 [English](./README.md) | [繁體中文](./README.zh-TW.md) | 简体中文
 
@@ -12,12 +12,12 @@
 
 ---
 
-PsychAI RA 是一套独立运行、专注于“实验设计”与“数据收集”的两步骤科研助理工作台，直接通过 `import` 引入共用核心与前端组件库 [`psychai.workbench`](https://github.com/8n98324n/psychai)，实现零代码复制且无须安装 `PsychAI Scientist`。本项目由北京师范大学湾区应用心理学院人工智能与积极心理课题组刘世群老师（[个人网页](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)）制作。主要提供：
+PsychAI RA 是一套独立运行、专注于“数据收集”与“数据分析”的两步骤科研助理工作台，直接通过 `import` 引入共用核心与前端组件库 [`psychai.workbench`](https://github.com/8n98324n/psychai)，实现零代码复制且无须安装 `PsychAI Scientist`。本项目由北京师范大学湾区应用心理学院人工智能与积极心理课题组刘世群老师（[个人网页](https://basaps.bnu.edu.cn/szdw/zrjs/fg/ae50d47a263f4df38ab9fb3bac33f336.htm)）制作。主要提供：
 
 | PsychAI RA 步骤 | 共用模块键名 | 对应共用组件（`psychai.workbench`） |
 | :--- | :--- | :--- |
-| 步骤 1 — 实验设计 | `experiment_design` | 实验设计模块（`renderStage2` + `/api/stage2/*`） |
-| 步骤 2 — 数据收集 | `data_collection` | 数据收集模块（`renderStage3` + `/api/stage3/*`） |
+| 步骤 1 — 数据收集 | `data_collection` | 数据收集模块（`renderStage3` + `/api/stage3/*`） |
+| 步骤 2 — 数据分析与可视化 | `data_analysis` | 数据分析模块（`renderStage4` + `/api/stage4/*`） |
 
 `PsychAI RA` 与 `PsychAI Scientist` 为完全平级的两个独立应用，共同 `import PsychAIWorkbenchApp` 与共用 UI 组件库，但各自拥有专属界面外壳（`ui/index.html`、`ui/psychai_ra.css`）与 `profile.json`。
 
@@ -31,6 +31,17 @@ python run_psychai_ra.py
 ```
 
 在 Windows 上可直接双击 `PsychAI_RA.exe`（原生桌面启动器，以独立应用窗口打开）或 `Start_PsychAI_RA.bat`。
+
+## 实战教学范例与三语在线书（GitHub Book）
+
+想一步步学习如何使用 **PsychAI Research Assistant** 完整复现一篇多模态大语言模型心理学实证论文（涵盖心理测量、传统统计、效度防线、机器学习与大模型共 18 项分析，以及 6 张跨 CSV 300-DPI 论文出版级组合图）？
+
+- **三语在线电子书（GitHub Pages）**：
+  - **简体中文**：[第四篇 · 教学范例 2（安装导入与 18 项核心分析）](https://8n98324n.github.io/tutorials/zh/t2_overview/) · [论文实证图表复现（Paper Fig 6–9 与 Supp S1/S3）](https://8n98324n.github.io/tutorials/zh/t2_figures/)
+  - **繁體中文**：[第四篇 · 教學範例 2（安裝匯入與 18 項核心分析）](https://8n98324n.github.io/tutorials/zh-TW/t2_overview/) · [論文實證圖表復現](https://8n98324n.github.io/tutorials/zh-TW/t2_figures/)
+  - **English**：[Part IV · Tutorial 2 Overview & 18 Analyses](https://8n98324n.github.io/tutorials/t2_overview/) · [Publication Figures (Paper Fig 6–9 & Supp S1/S3)](https://8n98324n.github.io/tutorials/t2_figures/)
+- **脱敏数据包与一键导入脚本**：[8n98324n/tutorials · `tutorial_2/`](https://github.com/8n98324n/tutorials/tree/main/tutorial_2)
+  - 下载 `tutorial_2/` 后，运行 `import_into_psychai.bat`（Windows）或 `python import_into_psychai.py`（macOS / Linux / WSL），即可将完整项目（`tutorial_2_psych_ssl`，含 32 个 CSV、18 张分析卡片与 6 张论文实证图）一键导入本地 PsychAI Research Assistant。
 
 ## 大语言模型（LLM / MLLM）安装与连接配置
 

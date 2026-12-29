@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PsychAI RA — 實驗設計與數據收集工作台</title>
+  <title>PsychAI Research Assistant — 數據收集與數據分析工作台</title>
   <!-- Shared base design system from psychai.workbench -->
   <link rel="stylesheet" href="psychai_theme.css" />
   <!-- PsychAI RA dedicated theme override -->
@@ -13,7 +13,7 @@
 
 <header class="ra-header">
   <div class="brand-wrap">
-    <h1>🔬 PsychAI RA <span id="backendBadge" class="brand-tag">○ 檢查後端中...</span></h1>
+    <h1 style="white-space:nowrap;">🔬 PsychAI Research Assistant <span id="backendBadge" class="brand-tag">○ 檢查後端中...</span></h1>
     <span class="ra-badge">研究助理專用 · 2 步驟工作台</span>
     <select id="projectSelect" onchange="switchProject(this.value)" title="快速切換研究專案" style="max-width:260px;"></select>
     <button class="btn btn-ghost btn-sm" data-i18n="top.projects" onclick="openProjectsModal()" title="同時管理多個研究專案">📁 專案總管</button>
@@ -46,7 +46,7 @@
   </div>
 </header>
 
-<!-- 2-Step Modular Pipeline Stepper (Step 1: Experiment Design, Step 2: Data Collection) -->
+<!-- 2-Step Modular Pipeline Stepper (Step 1: Data Collection, Step 2: Data Analysis) -->
 <nav class="stepper-bar" id="stepperBar"></nav>
 
 <!-- Global Progress Bar -->

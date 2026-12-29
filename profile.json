@@ -1,24 +1,24 @@
 {
   "profileId": "psychai_ra",
-  "appName": "PsychAI RA",
+  "appName": "PsychAI Research Assistant",
   "brandIcon": "🔬",
-  "documentTitle": "PsychAI RA — 實驗設計與數據收集工作台",
+  "documentTitle": "PsychAI Research Assistant — 數據收集與數據分析工作台",
   "showPrimaryModeSwitch": false,
   "showSubtypeBadge": false,
   "allowReviewTrack": false,
   "hidePriorHydrationForFirstStep": false,
   "stages": [
     {
-      "moduleKey": "experiment_design",
-      "displayStep": 1,
-      "title": "實驗設計",
-      "sub": "對應假設・流程圖・設計文稿"
-    },
-    {
       "moduleKey": "data_collection",
-      "displayStep": 2,
+      "displayStep": 1,
       "title": "數據收集",
       "sub": "本機直連・自收實驗・公開源"
+    },
+    {
+      "moduleKey": "data_analysis",
+      "displayStep": 2,
+      "title": "數據分析與可視化",
+      "sub": "AI診斷・統計・多模態・對話可視化"
     }
   ]
 }
